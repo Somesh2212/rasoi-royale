@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rasoi Royale | Premium Indian Food Ordering</title>
+    <!-- Meta Descriptions for SEO -->
+    <meta name="description" content="Savor premium traditional Indian dishes online. Real-time cart calculations, secure mock payments, and live order tracking stepper. Built in MVC format.">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Rules -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- 1. Header & Navigation -->
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <i class="fa-solid fa-hotel logo-icon"></i>
+                <div>
+                    <span class="logo-text">Rasoi Royale</span>
+                </div>
+            </div>
+
+            <!-- Search Bar in Navbar (Desktop) -->
+            <div class="search-wrapper">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="search-box" class="search-input" placeholder="Search for Butter Chicken, Paneer...">
+            </div>
+
+            <!-- Action Controls -->
+            <div class="nav-actions">
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <!-- Interactive Cart Icon with Badge -->
+                <button id="cart-btn" class="icon-btn" aria-label="Open cart basket">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span class="badge" style="display: none;">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Hero Promotion Banner -->
+    <section class="hero-section">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>Swagat Hain! <br><span class="text-saffron">Experience the Royal</span> Flavors of India</h1>
+                <p>Indulge in ancient culinary secrets crafted by royal chefs. From smoke-infused tandoors to rich saffron-laced biryanis, delivered hot to your doorstep.</p>
+                <div class="hero-badges">
+                    <div class="hero-badge-item">
+                        <i class="fa-solid fa-leaf"></i>
+                        <span>100% Fresh Spices</span>
+                    </div>
+                    <div class="hero-badge-item">
+                        <i class="fa-solid fa-truck-ramp-box"></i>
+                        <span>Zero Packaging Fee > ₹500</span>
+                    </div>
+                    <div class="hero-badge-item">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Secure UPI Payments</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <div class="hero-circle-bg"></div>
+                <img class="hero-image" src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=420&q=80" alt="Royal Indian Spiced Mutton Dum Biryani Plate">
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="container">
+        
+        <!-- Category & Filters Selection -->
+        <section class="category-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <h2>Explore Our Spice Routes</h2>
+                    <p>Select a category or filter by dietary preference to discover rich Indian specialties.</p>
+                </div>
+                
+                <!-- Filter Controls (Veg/Nonveg toggles) -->
+                <div class="filter-controls">
+                    <div class="veg-toggle-container">
+                        <button id="filter-all" class="filter-pill-btn active">All</button>
+                        <button id="filter-veg" class="filter-pill-btn veg-only">
+                            <span class="diet-dot veg" style="display: inline-block; width: 8px; height: 8px; margin-right: 4px;"></span> Veg Only
+                        </button>
+                        <button id="filter-nonveg" class="filter-pill-btn non-veg-only">
+                            <span class="diet-dot nonveg" style="display: inline-block; width: 8px; height: 8px; margin-right: 4px;"></span> Non-Veg
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar -->
+            <div class="mobile-search">
+                <div class="search-wrapper">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-box-mobile" class="search-input" placeholder="Search culinary creations...">
+                </div>
+            </div>
+
+            <!-- Category Tab List -->
+            <div id="categories-container" class="categories-container">
+                <button class="category-tab active" data-category="all">
+                    <span class="category-tab-icon">🍲</span> All Items
+                </button>
+                <button class="category-tab" data-category="appetizers">
+                    <span class="category-tab-icon">🍢</span> Appetizers
+                </button>
+                <button class="category-tab" data-category="mains">
+                    <span class="category-tab-icon">🍛</span> Main Course
+                </button>
+                <button class="category-tab" data-category="desserts">
+                    <span class="category-tab-icon">🍨</span> Sweet Desserts
+                </button>
+                <button class="category-tab" data-category="drinks">
+                    <span class="category-tab-icon">🥛</span> Beverages
+                </button>
+            </div>
+
+            <!-- Food Cards Grid Container -->
+            <div id="menu-grid" class="menu-grid">
+                <!-- Javascript will dynamically render card components here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- 3. Cart Overlay Drawer -->
+    <div id="cart-overlay" class="cart-overlay">
+        <aside class="cart-drawer">
+            <div class="cart-header">
+                <h3>My Basket</h3>
+                <button id="cart-close" class="icon-btn" aria-label="Close cart basket">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <!-- List of added food elements -->
+            <div id="cart-items-container" class="cart-items-container">
+                <!-- Javascript renders item cards here -->
+            </div>
+
+            <!-- Calculation totals & checkouts -->
+            <div class="cart-footer">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal-val">₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>GST (18% Govt Tax)</span>
+                    <span id="gst-val">₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Restaurant Packaging</span>
+                    <span id="packing-val">₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery Partner Fee</span>
+                    <span id="delivery-val">₹0</span>
+                </div>
+                <div class="summary-row grand-total">
+                    <span>Grand Total</span>
+                    <span id="grand-total-val">₹0</span>
+                </div>
+                <button id="checkout-btn" class="checkout-btn" disabled>
+                    <i class="fa-solid fa-circle-check"></i> PROCEED TO SECURE PAY
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- 4. Payment Gateway Modal -->
+    <div id="payment-modal" class="modal-overlay">
+        <div class="modal-card">
+            <button id="payment-modal-close" class="modal-close" aria-label="Cancel transaction">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="payment-modal-body">
+                <!-- Form Content Display -->
+                <div id="payment-form-content">
+                    <div class="payment-modal-header">
+                        <i class="fa-solid fa-building-columns"></i>
+                        <h3>Rasoi Payment Hub</h3>
+                        <p>Simulating 256-bit encrypted gateway transactions</p>
+                    </div>
+
+                    <div class="payment-amount-pill">
+                        Total Amount Payable: <span id="payment-total-amount" class="text-saffron">₹0</span>
+                    </div>
+
+                    <!-- Payment methods tabs list -->
+                    <div id="payment-methods-tabs" class="payment-methods">
+                        <button class="pay-method-btn active" data-method="upi">
+                            <i class="fa-solid fa-qrcode"></i>
+                            <span>UPI Scan / ID</span>
+                        </button>
+                        <button class="pay-method-btn" data-method="card">
+                            <i class="fa-solid fa-credit-card"></i>
+                            <span>Credit/Debit</span>
+                        </button>
+                        <button class="pay-method-btn" data-method="netbank">
+                            <i class="fa-solid fa-wallet"></i>
+                            <span>NetBanking</span>
+                        </button>
+                    </div>
+
+                    <!-- Forms for each payment method -->
+                    <!-- UPI payment Form -->
+                    <div id="form-upi" class="payment-form-section active">
+                        <div class="qr-container">
+                            <div class="qr-code"></div>
+                            <span class="qr-instruction">Scan this secure QR code using GPay, PhonePe, or BHIM app</span>
+                        </div>
+                        <div class="upi-form">
+                            <div class="form-group">
+                                <label for="upi-id-input" class="form-label">Or enter Virtual Payment Address (VPA)</label>
+                                <input type="text" id="upi-id-input" class="form-input" placeholder="username@okhdfcbank" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Payment Form -->
+                    <div id="form-card" class="payment-form-section">
+                        <div class="form-group">
+                            <label for="card-name" class="form-label">Cardholder Name</label>
+                            <input type="text" id="card-name" class="form-input" placeholder="e.g. Somesh Kumar">
+                        </div>
+                        <div class="form-group">
+                            <label for="card-num" class="form-label">Card Number</label>
+                            <input type="text" id="card-num" class="form-input" placeholder="4111 2222 3333 4444" maxlength="19">
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <label for="card-expiry" class="form-label">Expiry Date</label>
+                                <input type="text" id="card-expiry" class="form-input" placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label for="card-cvv" class="form-label">CVV Code</label>
+                                <input type="password" id="card-cvv" class="form-input" placeholder="•••" maxlength="3">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NetBanking Form -->
+                    <div id="form-netbank" class="payment-form-section">
+                        <div class="form-group">
+                            <label for="netbank-select" class="form-label">Select Core Bank Portal</label>
+                            <select id="netbank-select" class="form-input">
+                                <option value="sbi">State Bank of India (SBI)</option>
+                                <option value="hdfc">HDFC Bank</option>
+                                <option value="icici">ICICI Bank</option>
+                                <option value="axis">Axis Bank</option>
+                                <option value="pnb">Punjab National Bank</option>
+                            </select>
+                        </div>
+                        <p style="font-size: 0.8rem; color: var(--clr-gray-600); text-align: center;">You will be redirected securely to your bank credentials login page upon submit.</p>
+                    </div>
+
+                    <button id="pay-submit-btn" class="checkout-btn">
+                        <i class="fa-solid fa-lock"></i> AUTHORIZE TRANSACTION
+                    </button>
+                </div>
+
+                <!-- Processing Screen display during submit -->
+                <div id="payment-processing" class="payment-processing-screen" style="display: none;">
+                    <!-- Javascript replaces spinner or checkmarks dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Real-Time Order Tracking Modal -->
+    <div id="tracking-modal" class="modal-overlay">
+        <div class="modal-card">
+            <button id="tracking-modal-close" class="modal-close" style="display: none;" aria-label="Dismiss tracking screen">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="tracking-modal-body">
+                <!-- Tracking Header Status -->
+                <div class="tracking-header">
+                    <div class="tracking-header-title">
+                        <h3>Tracking Spicy Feast</h3>
+                        <span id="order-id-label" class="order-id-label">Order Reference: RR-982012</span>
+                    </div>
+                    <div class="tracking-timer">
+                        <span class="eta-label">Estimated Delivery</span>
+                        <div id="eta-time-label" class="eta-time">35 Mins</div>
+                    </div>
+                </div>
+
+                <!-- Vertical Progress Stepper -->
+                <div id="stepper-container" class="stepper-container">
+                    <!-- Javascript generates tracking nodes dynamically -->
+                </div>
+
+                <!-- Assigned Delivery Partner Card -->
+                <div id="delivery-partner-card" class="delivery-partner-card" style="display: none;">
+                    <!-- Javascript generates delivery boy profile card here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Copyright -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4 style="font-family: var(--font-heading); color: var(--clr-accent);">Rasoi Royale</h4>
+                <p>Dedicated to preserving the culinary gems of India. Made in traditional copper handis and charcoal tandoors.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon" aria-label="Facebook link"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram link"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-icon" aria-label="Twitter link"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Spice Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="#categories-container">Appetizers</a></li>
+                    <li><a href="#categories-container">Main Gravies</a></li>
+                    <li><a href="#categories-container">Royal Desserts</a></li>
+                    <li><a href="#categories-container">Chilled Beverages</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Student Info</h4>
+                <p><strong>Course:</strong> Bachelor of Computer Applications (BCA)</p>
+                <p><strong>Topic:</strong> Web Development MVC Implementation Architecture</p>
+                <p><strong>Environment:</strong> Pure Vanilla HTML5, CSS3, & ES6 JS Modules</p>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Rasoi Royale. Designed for BCA Web Development Practical Examination submission.</p>
+            <p>Made with <i class="fa-solid fa-heart text-saffron"></i> in India</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notifications Alerts Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Main Module Javascript bootstrap -->
+    <script src="js/model.js"></script>
+    <script src="js/view.js"></script>
+    <script src="js/controller.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
